@@ -1,0 +1,53 @@
+{
+  "name": "araysi",
+  "version": "1.0.0",
+  "description": "araysi — the best torrent client in the world",
+  "author": "tiramisu",
+  "license": "MIT",
+  "type": "module",
+  "main": "main.js",
+  "scripts": {
+    "start": "electron .",
+    "pack": "electron-builder --dir",
+    "dist": "electron-builder"
+  },
+  "dependencies": {
+    "electron-store": "9.0.0",
+    "create-torrent": "^5.0.3"
+  },
+  "devDependencies": {
+    "electron": "31.3.0",
+    "electron-builder": "25.1.8"
+  },
+  "build": {
+    "appId": "com.araysi.app",
+    "productName": "araysi",
+    "asar": true,
+    "icon": "favicon.png",
+    "files": [
+      "main.js",
+      "preload.js",
+      "renderer/**/*",
+      "build/**/*",
+      "favicon.png"
+    ],
+    "extraResources": [
+      { "from": "vendor/aria2", "to": "aria2", "filter": ["**/*"] }
+    ],
+    "directories": { "buildResources": "build" },
+    "win": {
+      "target": "nsis",
+      "artifactName": "araysi-Setup-${version}.exe",
+      "publisherName": "araysi",
+      "requestedExecutionLevel": "asInvoker"
+    },
+    "nsis": {
+      "oneClick": true,
+      "perMachine": false,
+      "allowToChangeInstallationDirectory": false,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true
+    }
+  }
+}
+

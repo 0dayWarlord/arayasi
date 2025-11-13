@@ -1,0 +1,9 @@
+Aryasi is a delicious drink from Yemen and also the name of the best torrent client in the world
+
+Usage is very simple, extract the files somewhere then:
+
+npm install
+
+npm start
+
+(I think it goes without saying you need npm which comes with Node.js which you can get at https://nodejs.org)
